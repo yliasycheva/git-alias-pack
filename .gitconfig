@@ -1,0 +1,36 @@
+# Git alias pack
+#
+# Include this file from your main config:
+#   [include]
+#       path = ~/dotfiles/.gitconfig
+#
+# Aliases stay read-only unless the name says otherwise.
+
+[alias]
+    st = status --short --branch
+    s = status
+    co = checkout
+    sw = switch
+    cm = commit --message
+    ca = commit --amend --no-edit
+    df = diff --stat
+    dw = diff --word-diff
+    lg = log --oneline --graph --decorate -20
+    last = log -1 --stat
+    who = shortlog --summary --numbered
+    br = branch --sort=-committerdate --format='%(refname:short) %(committerdate:relative)'
+    nb = switch --create
+    del = branch --delete
+    prune = remote prune origin
+    pf = push --force-with-lease
+    pushup = push --set-upstream origin HEAD
+
+[push]
+    default = simple
+    followTags = true
+
+[pull]
+    rebase = true
+
+[init]
+    defaultBranch = main
