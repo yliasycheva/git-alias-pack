@@ -1,0 +1,16 @@
+# Alias pack configuration.
+# Read by bin/git-guard.sh; no yaml library is needed at runtime.
+version: 1
+include: .gitconfig
+
+guard:
+  # a plain --force is refused on these branches
+  - main
+  - master
+  - release
+
+aliases:
+  st: status --short --branch
+  co: checkout
+  lg: log --oneline --graph --decorate -20
+  pf: push --force-with-lease

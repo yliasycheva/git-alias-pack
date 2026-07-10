@@ -1,0 +1,41 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Alias pack configuration",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["version", "guard", "aliases"],
+  "properties": {
+    "version": {
+      "type": "integer",
+      "const": 1
+    },
+    "include": {
+      "type": "string",
+      "pattern": "^[.]?[A-Za-z0-9._/-]+$",
+      "maxLength": 80
+    },
+    "guard": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "pattern": "^[A-Za-z0-9._/-]+$",
+        "minLength": 1,
+        "maxLength": 40
+      }
+    },
+    "aliases": {
+      "type": "object",
+      "minProperties": 1,
+      "propertyNames": {
+        "pattern": "^[a-z][a-z0-9-]{0,15}$"
+      },
+      "additionalProperties": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 120
+      }
+    }
+  }
+}
